@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<!--
+  ===================================================================
+  PLADSHOLDERE – SKAL UDFYLDES FØR SIDEN GÅR LIVE
+  Søg efter teksten i firkantede klammer og erstat den:
+
+  [EFTERNAVN]            Kaspers efternavn (Om mig)
+  [TELEFON]              Kaspers telefon, vist som tekst (fx 12 34 56 78)
+  [TELEFON-TEL]          Samme nummer til tel:-links, uden mellemrum (fx +4512345678)
+  [EMAIL]                E-mailadresse (vises som tekst og i mailto:)
+  [CVR]                  CVR-nummer (footer)
+  [BOOKING-LINK]         Link til at booke møde (fx Calendly). Har du ikke et,
+                         så erstat href="[BOOKING-LINK]" med href="tel:[TELEFON-TEL]"
+  [PRIVATLIVSPOLITIK-LINK]  Link til privatlivspolitik (lav en simpel side senere)
+  [BILLEDE-AF-KASPER]    Valgfrit: se kommentar i "Om mig"-sektionen
+
+  SKAL BEKRÆFTES (står på siden nu, men er forslag):
+  - "Prøv gratis i 14 dage" (hero-knap + tilbud-overskrift)
+  - Pris: 1.500 kr./md. ekskl. moms
+  - Bilhuset Lind er IKKE nævnt (kræver tilladelse)
+  ===================================================================
+-->
+<html lang="da" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Altid-Svar – Telefonpasning til håndværkere | Nees Voice, Herning</title>
+  <meta name="description" content="Altid-Svar tager telefonen, når du står på taget, finder ud af hvad kunden vil, booker en tid hvor du ringer tilbage, og sender dig det hele på SMS.">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ink: '#0A0A0A',
+            body: '#555555',
+            line: '#E7E7E7',
+            glow1: '#FF8A3D',
+            glow2: '#FF4D8D',
+            glow3: '#8B5CF6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { -webkit-text-size-adjust: 100%; }
+    h1, h2, h3 { text-wrap: balance; }
+    body { overflow-x: clip; }
+
+    /* Kursiv serif-ord i overskrifter */
+    .accent { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
+
+    /* Varm, sløret glød bag objekter */
+    .glow { position: absolute; pointer-events: none; filter: blur(60px); opacity: .55; border-radius: 9999px; }
+    .glow-hero {
+      background:
+        radial-gradient(circle at 25% 35%, #FF8A3D 0%, transparent 55%),
+        radial-gradient(circle at 60% 50%, #FF4D8D 0%, transparent 55%),
+        radial-gradient(circle at 80% 70%, #8B5CF6 0%, transparent 55%);
+    }
+
+    /* Synlig fokus */
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid #0A0A0A; outline-offset: 3px; border-radius: 9999px;
+    }
+    summary:focus-visible { border-radius: 12px; }
+
+    /* Telefon-mockup */
+    .phone {
+      width: 280px; border-radius: 44px; padding: 10px; background: #0A0A0A;
+      box-shadow: 0 30px 60px -20px rgba(10,10,10,.45), 0 0 0 1px rgba(255,255,255,.06) inset;
+    }
+    .phone-screen { border-radius: 36px; background: #F4F4F6; overflow: hidden; min-height: 500px; position: relative; }
+    .phone-notch { width: 96px; height: 26px; background: #0A0A0A; border-radius: 9999px; margin: 10px auto 0; }
+    .bubble { background: #fff; border-radius: 18px 18px 18px 6px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+    .tilt { transform: rotate(-4deg); }
+
+    /* FAQ */
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(45deg); }
+    .chev { transition: transform .2s ease; }
+
+    /* Scroll-reveal (kun med JS, og kun uden reduced-motion) */
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease-out, transform .5s ease-out; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* Fast mobilknap */
+    #sticky-cta { transition: transform .25s ease, opacity .25s ease; }
+    #sticky-cta.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .tilt { transform: none; }
+      #sticky-cta, .chev { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-white font-sans text-body antialiased pb-24 md:pb-0">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-full">Spring til indhold</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-black/5">
+    <nav class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between" aria-label="Hovedmenu">
+      <a href="#top" class="font-extrabold text-ink text-lg tracking-tight">Altid-Svar</a>
+      <ul class="hidden md:flex items-center gap-8 text-[15px] font-medium text-ink/70">
+        <li><a class="hover:text-ink transition-colors" href="#saadan">Sådan virker det</a></li>
+        <li><a class="hover:text-ink transition-colors" href="#funktioner">Funktioner</a></li>
+        <li><a class="hover:text-ink transition-colors" href="#pris">Pris</a></li>
+        <li><a class="hover:text-ink transition-colors" href="#faq">Spørgsmål</a></li>
+      </ul>
+      <a href="tel:+4593703448" class="inline-flex items-center gap-2 rounded-full bg-ink text-white text-sm font-semibold px-4 h-10 hover:bg-black/80 transition-colors">
+        <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Ring til demoen
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 4.1 HERO ============ -->
+    <section id="top" class="relative overflow-hidden">
+      <div class="mx-auto max-w-6xl px-5 pt-14 pb-20 md:pt-24 md:pb-28 text-center">
+        <p class="text-sm font-semibold uppercase tracking-[0.14em] text-ink/60">Telefonpasning til håndværkere</p>
+        <h1 class="mt-4 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-ink">
+          Din telefon bliver taget.<br>
+          <span class="accent text-[1.1em]">Også når du står på taget.</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-xl text-[17px] md:text-lg leading-relaxed">
+          Altid-Svar tager de opkald, du ikke når. Den finder ud af, hvad kunden vil, booker en tid, hvor du ringer tilbage, og sender dig en SMS med det hele.
+        </p>
+
+        <div id="hero-cta" class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-sm sm:max-w-none mx-auto">
+          <a href="tel:+4593703448" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white font-semibold h-14 px-7 text-base hover:bg-black/80 transition-colors">
+            <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Ring til demoen
+          </a>
+          <!-- [BEKRÆFT] 14 dages gratis prøve -->
+          <a href="#pris" class="inline-flex items-center justify-center rounded-full border border-ink/20 bg-white/70 text-ink font-semibold h-14 px-7 text-base hover:border-ink/50 transition-colors">
+            Prøv gratis i 14 dage
+          </a>
+        </div>
+        <p class="mt-4 text-sm text-ink/60">Ring og spil kunde. Den svarer som et tømrerfirma.</p>
+
+        <!-- Hero-visual: telefon med SMS foran glød -->
+        <div class="relative mt-14 md:mt-20 flex justify-center">
+          <div class="glow glow-hero w-[520px] h-[420px] md:w-[760px] md:h-[520px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
+          <figure class="relative tilt">
+            <div class="phone" role="img" aria-label="Telefon der viser en SMS fra Altid-Svar: Ny opgave fra Mette i Snejbjerg, nye vinduer i stuen, telefonnummer og tidspunkt for tilbageopkald tirsdag 12/1 klokken 12.00 til 12.30.">
+              <div class="phone-screen text-left">
+                <div class="phone-notch"></div>
+                <div class="px-4 pt-4 pb-3 text-center border-b border-black/5">
+                  <div class="mx-auto w-10 h-10 rounded-full bg-ink text-white grid place-items-center text-xs font-bold">AS</div>
+                  <p class="mt-1 text-xs font-semibold text-ink">Altid-Svar</p>
+                  <p class="text-[11px] text-ink/50">SMS</p>
+                </div>
+                <div class="p-4 space-y-3">
+                  <div class="bubble p-4 text-[14px] leading-snug text-ink">
+                    <p class="font-bold">NY OPGAVE: Mette, Snejbjerg</p>
+                    <p>Nye vinduer i stuen</p>
+                    <p>Tlf: +4512345678</p>
+                    <p>Ring tilbage: tirsdag 12/1 kl. 12.00-12.30</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="sr-only">Eksempel med fiktive data.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4.2 PROBLEMET ============ -->
+    <section class="border-t border-line">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid md:grid-cols-2 gap-10 md:gap-16">
+        <h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink leading-[1.1]">
+          Du kan ikke både save og <span class="accent">tage telefonen.</span>
+        </h2>
+        <div class="reveal">
+          <p class="text-[17px] md:text-lg leading-relaxed">
+            Når du står på et stillads, ringer telefonen i lommen. Tager du den ikke, ringer kunden til den næste på listen. Tager du den, mister du tråden i arbejdet, og kunden hører en skruemaskine i baggrunden.
+          </p>
+          <ul class="mt-8 space-y-4">
+            <li class="flex gap-3 items-start"><span class="mt-2 w-2 h-2 rounded-full bg-ink shrink-0" aria-hidden="true"></span><span class="text-ink font-medium">Kunder ringer, mens du arbejder</span></li>
+            <li class="flex gap-3 items-start"><span class="mt-2 w-2 h-2 rounded-full bg-ink shrink-0" aria-hidden="true"></span><span class="text-ink font-medium">De fleste lægger ikke en besked</span></li>
+            <li class="flex gap-3 items-start"><span class="mt-2 w-2 h-2 rounded-full bg-ink shrink-0" aria-hidden="true"></span><span class="text-ink font-medium">Ét mistet køkken eller tag kan være en hel måneds overskud</span></li>
+          </ul>
+          <aside class="mt-10 rounded-2xl bg-neutral-50 border border-line p-6">
+            <p class="text-4xl font-extrabold text-ink tracking-tight">26 %</p>
+            <p class="mt-2 text-ink">af danskerne har oplevet at kontakte en håndværker, der aldrig vendte tilbage.</p>
+            <p class="mt-3 text-xs text-ink/60">Kilde: Deloitte/Epinion, 2016</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4.3 SÅDAN VIRKER DET ============ -->
+    <section id="saadan" class="bg-neutral-50 border-y border-line scroll-mt-16">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink text-center">
+          Sådan <span class="accent">virker det</span>
+        </h2>
+        <ol class="mt-12 grid gap-5 md:grid-cols-3">
+          <li class="reveal rounded-3xl bg-white border border-line p-7 md:p-8">
+            <span class="block text-6xl font-extrabold text-ink/20 leading-none" aria-hidden="true">1</span>
+            <h3 class="mt-4 text-xl font-bold text-ink">Kunden ringer.</h3>
+            <p class="mt-2 leading-relaxed">Tager du den ikke, går opkaldet videre til Altid-Svar. Den præsenterer sig som dit firmas digitale assistent.</p>
+          </li>
+          <li class="reveal rounded-3xl bg-white border border-line p-7 md:p-8">
+            <span class="block text-6xl font-extrabold text-ink/20 leading-none" aria-hidden="true">2</span>
+            <h3 class="mt-4 text-xl font-bold text-ink">Den tager imod.</h3>
+            <p class="mt-2 leading-relaxed">Den spørger, hvad der skal laves, hvilken by det er i, navn og nummer. Kort og venligt, på dansk.</p>
+          </li>
+          <li class="reveal rounded-3xl bg-white border border-line p-7 md:p-8">
+            <span class="block text-6xl font-extrabold text-ink/20 leading-none" aria-hidden="true">3</span>
+            <h3 class="mt-4 text-xl font-bold text-ink">Du får besked.</h3>
+            <p class="mt-2 leading-relaxed">Den booker en tid i din kalender, hvor du ringer tilbage. Kunden får en bekræftelse på SMS, og du får en SMS med det hele.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 4.4 DET, DU FÅR PÅ TELEFONEN ============ -->
+    <section>
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div class="reveal order-2 md:order-1 flex justify-center">
+          <div class="phone" role="img" aria-label="Telefon med to SMS'er. Først: Ny opgave, Mette, Snejbjerg, nye vinduer i stuen, telefon +4512345678, ring tilbage tirsdag 12/1 kl. 12.00 til 12.30. Derefter påmindelsen: Om 5 min: Opkald: Mette (nye vinduer) kl. 12.00. Ring: +4512345678.">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="px-4 pt-4 pb-3 text-center border-b border-black/5">
+                <div class="mx-auto w-10 h-10 rounded-full bg-ink text-white grid place-items-center text-xs font-bold">AS</div>
+                <p class="mt-1 text-xs font-semibold text-ink">Altid-Svar</p>
+              </div>
+              <div class="p-4 space-y-3">
+                <div class="bubble p-4 text-[14px] leading-snug text-ink">
+                  <p class="font-bold">NY OPGAVE: Mette, Snejbjerg</p>
+                  <p>Nye vinduer i stuen</p>
+                  <p>Tlf: +4512345678</p>
+                  <p>Ring tilbage: tirsdag 12/1 kl. 12.00-12.30</p>
+                </div>
+                <p class="text-center text-[11px] text-ink/50 pt-1">5 minutter før</p>
+                <div class="bubble p-4 text-[14px] leading-snug text-ink">
+                  <p>Om 5 min: Opkald: Mette (nye vinduer) kl. 12.00. Ring: +4512345678</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal order-1 md:order-2">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink leading-[1.1]">
+            Det, du får <span class="accent">på telefonen.</span>
+          </h2>
+          <p class="mt-6 text-[17px] md:text-lg leading-relaxed">
+            Ingen apps, ingen login. Du får en SMS, du kan bruge med det samme, og en påmindelse, før du skal ringe.
+          </p>
+          <p class="mt-4 text-sm text-ink/60">Eksemplet bruger fiktive data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4.5 FUNKTIONER ============ -->
+    <section id="funktioner" class="bg-neutral-50 border-y border-line scroll-mt-16">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink text-center">
+          Hvad den <span class="accent">gør for dig</span>
+        </h2>
+        <ul class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <li class="reveal rounded-2xl bg-white border border-line p-4 sm:p-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <h3 class="mt-4 font-bold text-ink leading-snug">Svarer døgnet rundt</h3>
+            <p class="mt-2 text-[15px] leading-relaxed">Aftener, weekender og juleferien. Du bestemmer selv, om den kun tager dem, du misser, eller alle.</p>
+          </li>
+          <li class="reveal rounded-2xl bg-white border border-line p-4 sm:p-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+            <h3 class="mt-4 font-bold text-ink leading-snug">Booker tilbageopkald</h3>
+            <p class="mt-2 text-[15px] leading-relaxed">Finder en ledig tid i din Google Kalender og sætter aftalen ind.</p>
+          </li>
+          <li class="reveal rounded-2xl bg-white border border-line p-4 sm:p-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="m9 10 2 2 4-4"/></svg>
+            <h3 class="mt-4 font-bold text-ink leading-snug">SMS til kunden</h3>
+            <p class="mt-2 text-[15px] leading-relaxed">Kunden får en bekræftelse med tidspunktet, så de ved, du ringer.</p>
+          </li>
+          <li class="reveal rounded-2xl bg-white border border-line p-4 sm:p-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            <h3 class="mt-4 font-bold text-ink leading-snug">SMS til dig</h3>
+            <p class="mt-2 text-[15px] leading-relaxed">Navn, by, opgave og nummer. Klar til at ringe.</p>
+          </li>
+          <li class="reveal rounded-2xl bg-white border border-line p-4 sm:p-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+            <h3 class="mt-4 font-bold text-ink leading-snug">Markerer det akutte</h3>
+            <p class="mt-2 text-[15px] leading-relaxed">Vand der trænger ind eller et smadret vindue bliver markeret AKUT, så du ser det med det samme.</p>
+          </li>
+          <li class="reveal rounded-2xl bg-white border border-line p-4 sm:p-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <h3 class="mt-4 font-bold text-ink leading-snug">Sorterer sælgere fra</h3>
+            <p class="mt-2 text-[15px] leading-relaxed">Sælgere og reklamer bliver afvist høfligt. Dem hører du ikke om.</p>
+          </li>
+          <li class="reveal rounded-2xl bg-white border border-line p-4 sm:p-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+            <h3 class="mt-4 font-bold text-ink leading-snug">Lyder dansk</h3>
+            <p class="mt-2 text-[15px] leading-relaxed">Naturlig dansk stemme, der taler som en receptionist hos en håndværker.</p>
+          </li>
+          <li class="reveal rounded-2xl bg-white border border-line p-4 sm:p-6">
+            <svg aria-hidden="true" class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+            <h3 class="mt-4 font-bold text-ink leading-snug">Lover ikke noget på dine vegne</h3>
+            <p class="mt-2 text-[15px] leading-relaxed">Den giver aldrig priser og lover aldrig, at du tager opgaven. Det snakker I om, når du ringer.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 4.6 DEMO ============ -->
+    <section id="demo" class="relative overflow-hidden scroll-mt-16">
+      <div class="mx-auto max-w-4xl px-5 py-24 md:py-36 text-center">
+        <h2 class="reveal text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-ink">
+          Hør den, før du <span class="accent text-[1.1em]">tror på den.</span>
+        </h2>
+        <p class="reveal mx-auto mt-6 max-w-xl text-[17px] md:text-lg leading-relaxed">
+          Ring til demoen og lad som om, du skal have lavet noget. Den svarer som det fiktive firma Hansen Tømrer.
+        </p>
+        <div class="reveal mt-10">
+          <a href="tel:+4593703448" class="group inline-flex flex-col items-center gap-1 rounded-[2rem] bg-ink text-white px-8 sm:px-12 py-6 hover:bg-black/80 transition-colors">
+            <span class="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-white/70">
+              <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Ring til demoen
+            </span>
+            <span class="text-3xl sm:text-5xl font-extrabold tracking-tight whitespace-nowrap">+45 93 70 34 48</span>
+          </a>
+        </div>
+        <p class="reveal mt-5 text-sm text-ink/60">Demoen booker i en testkalender. Ingen rigtig tømrer ringer dig op.</p>
+      </div>
+    </section>
+
+    <!-- ============ 4.7 TILBUDDET ============ -->
+    <section id="pris" class="bg-neutral-50 border-y border-line scroll-mt-16">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <div class="reveal mx-auto max-w-xl rounded-[2rem] bg-white border border-line shadow-[0_20px_50px_-25px_rgba(0,0,0,.25)] p-7 sm:p-10">
+          <!-- [BEKRÆFT] 14 dage + pris -->
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.1]">
+            Prøv den gratis <span class="accent">i 14 dage.</span>
+          </h2>
+          <p class="mt-6 flex items-baseline gap-2 flex-wrap">
+            <span class="text-5xl font-extrabold tracking-tight text-ink">1.500 kr.</span>
+            <span class="text-ink/70">/md. ekskl. moms</span>
+          </p>
+          <p class="text-sm text-ink/60">efter prøveperioden</p>
+          <ul class="mt-8 space-y-4">
+            <li class="flex gap-3 items-start">
+              <svg aria-hidden="true" class="mt-0.5 w-5 h-5 text-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span class="text-ink">Ingen binding. Stop når du vil.</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <svg aria-hidden="true" class="mt-0.5 w-5 h-5 text-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span class="text-ink">Vi sætter det hele op for dig. Det tager ca. 45 minutter.</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <svg aria-hidden="true" class="mt-0.5 w-5 h-5 text-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span class="text-ink">Du beholder dit eget nummer.</span>
+            </li>
+            <li class="flex gap-3 items-start">
+              <svg aria-hidden="true" class="mt-0.5 w-5 h-5 text-ink shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span class="text-ink">Første uge læser vi alle opkald igennem og retter, hvis noget skal justeres.</span>
+            </li>
+          </ul>
+          <a href="[BOOKING-LINK]" class="mt-10 flex items-center justify-center rounded-full bg-ink text-white font-semibold h-14 px-7 hover:bg-black/80 transition-colors">
+            Book en snak
+          </a>
+          <p class="mt-5 text-sm text-ink/60 text-center">Fanger den én opgave til 20.000 kr. om året, har den betalt sig selv.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4.8 SÅDAN KOMMER DU I GANG ============ -->
+    <section>
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink text-center">
+          Sådan kommer du <span class="accent">i gang</span>
+        </h2>
+        <ol class="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+          <li class="reveal flex gap-5 md:block">
+            <span class="grid place-items-center w-11 h-11 rounded-full border border-ink/20 font-bold text-ink shrink-0" aria-hidden="true">1</span>
+            <div class="md:mt-5">
+              <h3 class="text-lg font-bold text-ink">Vi tager en snak <span class="font-medium text-ink/60">(15 min)</span></h3>
+              <p class="mt-1 leading-relaxed">Passer det til dig?</p>
+            </div>
+          </li>
+          <li class="reveal flex gap-5 md:block">
+            <span class="grid place-items-center w-11 h-11 rounded-full border border-ink/20 font-bold text-ink shrink-0" aria-hidden="true">2</span>
+            <div class="md:mt-5">
+              <h3 class="text-lg font-bold text-ink">Vi sætter det op sammen <span class="font-medium text-ink/60">(45 min)</span></h3>
+              <p class="mt-1 leading-relaxed">Dit firmanavn, dine byer, dine tider.</p>
+            </div>
+          </li>
+          <li class="reveal flex gap-5 md:block">
+            <span class="grid place-items-center w-11 h-11 rounded-full border border-ink/20 font-bold text-ink shrink-0" aria-hidden="true">3</span>
+            <div class="md:mt-5">
+              <h3 class="text-lg font-bold text-ink">Du taster en kode på din telefon.</h3>
+              <p class="mt-1 leading-relaxed">Så går de opkald, du ikke når, til Altid-Svar. Du kan slå det fra igen med én kode.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 4.9 FAQ ============ -->
+    <section id="faq" class="bg-neutral-50 border-y border-line scroll-mt-16">
+      <div class="mx-auto max-w-3xl px-5 py-20 md:py-28">
+        <h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink text-center">
+          Spørgsmål <span class="accent">og svar</span>
+        </h2>
+        <div class="mt-12 space-y-3">
+          <details class="reveal group rounded-2xl bg-white border border-line">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-ink min-h-[56px]">Er det en robot?<span class="chev text-2xl leading-none text-ink/50" aria-hidden="true">+</span></summary>
+            <p class="px-5 sm:px-6 pb-6 -mt-1 leading-relaxed">Ja, det er en AI-assistent, og den siger det selv i starten af opkaldet. Den taler naturligt dansk og holder samtalen kort.</p>
+          </details>
+          <details class="reveal group rounded-2xl bg-white border border-line">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-ink min-h-[56px]">Mister jeg mit nummer?<span class="chev text-2xl leading-none text-ink/50" aria-hidden="true">+</span></summary>
+            <p class="px-5 sm:px-6 pb-6 -mt-1 leading-relaxed">Nej. Du beholder dit nummer. Opkaldene bliver kun sendt videre, når du ikke tager telefonen.</p>
+          </details>
+          <details class="reveal group rounded-2xl bg-white border border-line">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-ink min-h-[56px]">Hvad hvis kunden vil tale med mig?<span class="chev text-2xl leading-none text-ink/50" aria-hidden="true">+</span></summary>
+            <p class="px-5 sm:px-6 pb-6 -mt-1 leading-relaxed">Så siger den, at du står på en opgave, og booker en tid, hvor du ringer tilbage.</p>
+          </details>
+          <details class="reveal group rounded-2xl bg-white border border-line">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-ink min-h-[56px]">Hvad hvis det haster?<span class="chev text-2xl leading-none text-ink/50" aria-hidden="true">+</span></summary>
+            <p class="px-5 sm:px-6 pb-6 -mt-1 leading-relaxed">Så markerer den opkaldet AKUT i din SMS, så du ser det med det samme.</p>
+          </details>
+          <details class="reveal group rounded-2xl bg-white border border-line">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-ink min-h-[56px]">Kan den give priser eller tilbud?<span class="chev text-2xl leading-none text-ink/50" aria-hidden="true">+</span></summary>
+            <p class="px-5 sm:px-6 pb-6 -mt-1 leading-relaxed">Nej, med vilje. Den lover aldrig noget på dine vegne.</p>
+          </details>
+          <details class="reveal group rounded-2xl bg-white border border-line">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-ink min-h-[56px]">Hvad med kundernes data?<span class="chev text-2xl leading-none text-ink/50" aria-hidden="true">+</span></summary>
+            <p class="px-5 sm:px-6 pb-6 -mt-1 leading-relaxed">Vi følger GDPR, og du får en databehandleraftale med, før vi starter.</p>
+          </details>
+          <details class="reveal group rounded-2xl bg-white border border-line">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-ink min-h-[56px]">Hvad bruger den af kalender?<span class="chev text-2xl leading-none text-ink/50" aria-hidden="true">+</span></summary>
+            <p class="px-5 sm:px-6 pb-6 -mt-1 leading-relaxed">Google Kalender. Aftalerne kan ses på din telefon.</p>
+          </details>
+          <details class="reveal group rounded-2xl bg-white border border-line">
+            <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-ink min-h-[56px]">Er der binding?<span class="chev text-2xl leading-none text-ink/50" aria-hidden="true">+</span></summary>
+            <p class="px-5 sm:px-6 pb-6 -mt-1 leading-relaxed">Nej.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4.10 OM MIG ============ -->
+    <section>
+      <div class="mx-auto max-w-3xl px-5 py-20 md:py-28">
+        <div class="reveal flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
+          <!-- [BILLEDE-AF-KASPER] Valgfrit. Erstat cirklen herunder med fx:
+               <img src="kasper.webp" alt="Kasper, der har bygget Altid-Svar" width="96" height="96" class="w-24 h-24 rounded-full object-cover shrink-0" loading="lazy"> -->
+          <div class="w-24 h-24 rounded-full bg-ink text-white grid place-items-center text-3xl font-extrabold shrink-0" aria-hidden="true">K</div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">Hvem står <span class="accent">bag?</span></h2>
+            <p class="mt-4 text-[17px] md:text-lg leading-relaxed">
+              Jeg hedder Kasper og bor i Herning. Jeg har bygget Altid-Svar, fordi jeg så, hvor mange opkald håndværkere misser, mens de arbejder. Du får mit nummer, og du ringer til mig, hvis der er noget.
+            </p>
+            <p class="mt-4 font-semibold text-ink">Kasper [EFTERNAVN], Nees Voice</p>
+            <p class="mt-1"><a href="tel:[TELEFON-TEL]" class="underline underline-offset-4 decoration-ink/30 hover:decoration-ink text-ink rounded-sm">[TELEFON]</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4.11 AFSLUTNING ============ -->
+    <section id="afslutning" class="relative overflow-hidden border-t border-line">
+      <div class="glow glow-hero w-[520px] h-[360px] md:w-[900px] md:h-[420px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-40" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-4xl px-5 py-24 md:py-36 text-center">
+        <h2 class="reveal text-[2.4rem] leading-[1.05] sm:text-6xl font-extrabold tracking-tight text-ink">
+          Lad den næste kunde <span class="accent text-[1.1em]">komme igennem.</span>
+        </h2>
+        <div class="reveal mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-sm sm:max-w-none mx-auto">
+          <a href="tel:+4593703448" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white font-semibold h-14 px-7 hover:bg-black/80 transition-colors">
+            <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Ring til demoen
+          </a>
+          <a href="[BOOKING-LINK]" class="inline-flex items-center justify-center rounded-full border border-ink/20 bg-white/70 text-ink font-semibold h-14 px-7 hover:border-ink/50 transition-colors">
+            Book en snak
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 4.12 FOOTER ============ -->
+  <footer class="border-t border-line">
+    <div class="mx-auto max-w-6xl px-5 py-10 flex flex-col md:flex-row gap-6 md:items-center md:justify-between text-sm">
+      <p class="text-ink/70"><span class="font-bold text-ink">Altid-Svar</span> · Nees Voice · Herning · CVR [CVR]</p>
+      <ul class="flex flex-col sm:flex-row gap-3 sm:gap-6">
+        <li><a href="tel:[TELEFON-TEL]" class="text-ink/70 hover:text-ink underline-offset-4 hover:underline">[TELEFON]</a></li>
+        <li><a href="mailto:[EMAIL]" class="text-ink/70 hover:text-ink underline-offset-4 hover:underline">[EMAIL]</a></li>
+        <li><a href="[PRIVATLIVSPOLITIK-LINK]" class="text-ink/70 hover:text-ink underline-offset-4 hover:underline">Privatlivspolitik</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ============ FAST MOBILKNAP ============ -->
+  <div id="sticky-cta" class="md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pt-3 is-hidden" style="padding-bottom: max(12px, env(safe-area-inset-bottom));">
+    <a href="tel:+4593703448" class="flex items-center justify-center gap-2 rounded-full bg-ink text-white font-semibold h-14 shadow-[0_10px_30px_-8px_rgba(0,0,0,.5)]">
+      <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Ring til demoen
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      // Scroll-reveal
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      // Fast mobilknap: skjules mens hero-knapperne, demo-sektionen eller afslutningen er synlige
+      var sticky = document.getElementById('sticky-cta');
+      var targets = ['hero-cta', 'demo', 'afslutning'].map(function (id) { return document.getElementById(id); });
+      if (!('IntersectionObserver' in window)) { sticky.classList.remove('is-hidden'); return; }
+      var visible = {};
+      var so = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+        var anyVisible = Object.keys(visible).some(function (k) { return visible[k]; });
+        sticky.classList.toggle('is-hidden', anyVisible);
+      }, { threshold: 0 });
+      targets.forEach(function (t) { if (t) so.observe(t); });
+    })();
+  </script>
+</body>
+</html>
