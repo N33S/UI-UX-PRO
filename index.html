@@ -1,31 +1,22 @@
 <!DOCTYPE html>
 <!--
   ===================================================================
-  PLADSHOLDERE – SKAL UDFYLDES FØR SIDEN GÅR LIVE
-  Søg efter teksten i firkantede klammer og erstat den:
-
-  [EFTERNAVN]            Kaspers efternavn (Om mig)
-  [TELEFON]              Kaspers telefon, vist som tekst (fx 12 34 56 78)
-  [TELEFON-TEL]          Samme nummer til tel:-links, uden mellemrum (fx +4512345678)
-  [EMAIL]                E-mailadresse (vises som tekst og i mailto:)
-  [CVR]                  CVR-nummer (footer)
-  [BOOKING-LINK]         Link til at booke møde (fx Calendly). Har du ikke et,
-                         så erstat href="[BOOKING-LINK]" med href="tel:[TELEFON-TEL]"
-  [PRIVATLIVSPOLITIK-LINK]  Link til privatlivspolitik (lav en simpel side senere)
-  [BILLEDE-AF-KASPER]    Valgfrit: se kommentar i "Om mig"-sektionen
-
-  SKAL BEKRÆFTES (står på siden nu, men er forslag):
-  - "Prøv gratis i 14 dage" (hero-knap + tilbud-overskrift)
-  - Pris: 1.500 kr./md. ekskl. moms
-  - Bilhuset Lind er IKKE nævnt (kræver tilladelse)
+  NEES VOICE – NOTER
+  Ingen åbne pladsholdere i teksten. Udestående:
+  - CVR: ikke vist (Kasper har ikke CVR endnu). Tilføj i footeren, når det findes.
+  - Privatlivspolitik: ingen link endnu. Tilføj i footeren, når siden findes.
+  - Booking: "Book en snak" ringer til Kasper (tel:), indtil der evt. kommer et booking-link.
+  - Billede af Kasper: valgfrit, se kommentar i "Om mig"-sektionen.
+  - Pris "2.000 kr./md. ekskl. moms": "ekskl. moms" skal bekræftes.
+  - Bilhuset Lind er IKKE nævnt (kræver tilladelse).
   ===================================================================
 -->
 <html lang="da" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Altid-Svar – Telefonpasning til håndværkere | Nees Voice, Herning</title>
-  <meta name="description" content="Altid-Svar tager telefonen, når du står på taget, finder ud af hvad kunden vil, booker en tid hvor du ringer tilbage, og sender dig det hele på SMS.">
+  <title>Nees Voice – Telefonpasning til håndværkere | Herning</title>
+  <meta name="description" content="Nees Voice tager telefonen, når du står på taget, finder ud af hvad kunden vil, booker en tid hvor du ringer tilbage, og sender dig det hele på SMS.">
   <meta name="theme-color" content="#ffffff">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,7 +108,7 @@
   <!-- ============ NAVIGATION ============ -->
   <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-black/5">
     <nav class="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between" aria-label="Hovedmenu">
-      <a href="#top" class="font-extrabold text-ink text-lg tracking-tight">Altid-Svar</a>
+      <a href="#top" class="font-extrabold text-ink text-lg tracking-tight">Nees Voice</a>
       <ul class="hidden md:flex items-center gap-8 text-[15px] font-medium text-ink/70">
         <li><a class="hover:text-ink transition-colors" href="#saadan">Sådan virker det</a></li>
         <li><a class="hover:text-ink transition-colors" href="#funktioner">Funktioner</a></li>
@@ -142,7 +133,7 @@
           <span class="accent text-[1.1em]">Også når du står på taget.</span>
         </h1>
         <p class="mx-auto mt-6 max-w-xl text-[17px] md:text-lg leading-relaxed">
-          Altid-Svar tager de opkald, du ikke når. Den finder ud af, hvad kunden vil, booker en tid, hvor du ringer tilbage, og sender dig en SMS med det hele.
+          Nees Voice tager de opkald, du ikke når. Den finder ud af, hvad kunden vil, booker en tid, hvor du ringer tilbage, og sender dig en SMS med det hele.
         </p>
 
         <div id="hero-cta" class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-sm sm:max-w-none mx-auto">
@@ -150,9 +141,8 @@
             <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             Ring til demoen
           </a>
-          <!-- [BEKRÆFT] 14 dages gratis prøve -->
-          <a href="#pris" class="inline-flex items-center justify-center rounded-full border border-ink/20 bg-white/70 text-ink font-semibold h-14 px-7 text-base hover:border-ink/50 transition-colors">
-            Prøv gratis i 14 dage
+                    <a href="#pris" class="inline-flex items-center justify-center rounded-full border border-ink/20 bg-white/70 text-ink font-semibold h-14 px-7 text-base hover:border-ink/50 transition-colors">
+            Prøv gratis i 30 dage
           </a>
         </div>
         <p class="mt-4 text-sm text-ink/60">Ring og spil kunde. Den svarer som et tømrerfirma.</p>
@@ -161,12 +151,12 @@
         <div class="relative mt-14 md:mt-20 flex justify-center">
           <div class="glow glow-hero w-[520px] h-[420px] md:w-[760px] md:h-[520px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
           <figure class="relative tilt">
-            <div class="phone" role="img" aria-label="Telefon der viser en SMS fra Altid-Svar: Ny opgave fra Mette i Snejbjerg, nye vinduer i stuen, telefonnummer og tidspunkt for tilbageopkald tirsdag 12/1 klokken 12.00 til 12.30.">
+            <div class="phone" role="img" aria-label="Telefon der viser en SMS fra Nees Voice: Ny opgave fra Mette i Snejbjerg, nye vinduer i stuen, telefonnummer og tidspunkt for tilbageopkald tirsdag 12/1 klokken 12.00 til 12.30.">
               <div class="phone-screen text-left">
                 <div class="phone-notch"></div>
                 <div class="px-4 pt-4 pb-3 text-center border-b border-black/5">
-                  <div class="mx-auto w-10 h-10 rounded-full bg-ink text-white grid place-items-center text-xs font-bold">AS</div>
-                  <p class="mt-1 text-xs font-semibold text-ink">Altid-Svar</p>
+                  <div class="mx-auto w-10 h-10 rounded-full bg-ink text-white grid place-items-center text-xs font-bold">NV</div>
+                  <p class="mt-1 text-xs font-semibold text-ink">Nees Voice</p>
                   <p class="text-[11px] text-ink/50">SMS</p>
                 </div>
                 <div class="p-4 space-y-3">
@@ -219,7 +209,7 @@
           <li class="reveal rounded-3xl bg-white border border-line p-7 md:p-8">
             <span class="block text-6xl font-extrabold text-ink/20 leading-none" aria-hidden="true">1</span>
             <h3 class="mt-4 text-xl font-bold text-ink">Kunden ringer.</h3>
-            <p class="mt-2 leading-relaxed">Tager du den ikke, går opkaldet videre til Altid-Svar. Den præsenterer sig som dit firmas digitale assistent.</p>
+            <p class="mt-2 leading-relaxed">Tager du den ikke, går opkaldet videre til Nees Voice. Den præsenterer sig som dit firmas digitale assistent.</p>
           </li>
           <li class="reveal rounded-3xl bg-white border border-line p-7 md:p-8">
             <span class="block text-6xl font-extrabold text-ink/20 leading-none" aria-hidden="true">2</span>
@@ -243,8 +233,8 @@
             <div class="phone-screen">
               <div class="phone-notch"></div>
               <div class="px-4 pt-4 pb-3 text-center border-b border-black/5">
-                <div class="mx-auto w-10 h-10 rounded-full bg-ink text-white grid place-items-center text-xs font-bold">AS</div>
-                <p class="mt-1 text-xs font-semibold text-ink">Altid-Svar</p>
+                <div class="mx-auto w-10 h-10 rounded-full bg-ink text-white grid place-items-center text-xs font-bold">NV</div>
+                <p class="mt-1 text-xs font-semibold text-ink">Nees Voice</p>
               </div>
               <div class="p-4 space-y-3">
                 <div class="bubble p-4 text-[14px] leading-snug text-ink">
@@ -350,12 +340,11 @@
     <section id="pris" class="bg-neutral-50 border-y border-line scroll-mt-16">
       <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
         <div class="reveal mx-auto max-w-xl rounded-[2rem] bg-white border border-line shadow-[0_20px_50px_-25px_rgba(0,0,0,.25)] p-7 sm:p-10">
-          <!-- [BEKRÆFT] 14 dage + pris -->
           <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.1]">
-            Prøv den gratis <span class="accent">i 14 dage.</span>
+            Prøv den gratis <span class="accent">i 30 dage.</span>
           </h2>
           <p class="mt-6 flex items-baseline gap-2 flex-wrap">
-            <span class="text-5xl font-extrabold tracking-tight text-ink">1.500 kr.</span>
+            <span class="text-5xl font-extrabold tracking-tight text-ink">2.000 kr.</span>
             <span class="text-ink/70">/md. ekskl. moms</span>
           </p>
           <p class="text-sm text-ink/60">efter prøveperioden</p>
@@ -377,10 +366,9 @@
               <span class="text-ink">Første uge læser vi alle opkald igennem og retter, hvis noget skal justeres.</span>
             </li>
           </ul>
-          <a href="[BOOKING-LINK]" class="mt-10 flex items-center justify-center rounded-full bg-ink text-white font-semibold h-14 px-7 hover:bg-black/80 transition-colors">
+          <a href="tel:+4530206762" class="mt-10 flex items-center justify-center rounded-full bg-ink text-white font-semibold h-14 px-7 hover:bg-black/80 transition-colors">
             Book en snak
           </a>
-          <p class="mt-5 text-sm text-ink/60 text-center">Fanger den én opgave til 20.000 kr. om året, har den betalt sig selv.</p>
         </div>
       </div>
     </section>
@@ -410,7 +398,7 @@
             <span class="grid place-items-center w-11 h-11 rounded-full border border-ink/20 font-bold text-ink shrink-0" aria-hidden="true">3</span>
             <div class="md:mt-5">
               <h3 class="text-lg font-bold text-ink">Du taster en kode på din telefon.</h3>
-              <p class="mt-1 leading-relaxed">Så går de opkald, du ikke når, til Altid-Svar. Du kan slå det fra igen med én kode.</p>
+              <p class="mt-1 leading-relaxed">Så går de opkald, du ikke når, til Nees Voice. Du kan slå det fra igen med én kode.</p>
             </div>
           </li>
         </ol>
@@ -464,16 +452,16 @@
     <section>
       <div class="mx-auto max-w-3xl px-5 py-20 md:py-28">
         <div class="reveal flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
-          <!-- [BILLEDE-AF-KASPER] Valgfrit. Erstat cirklen herunder med fx:
-               <img src="kasper.webp" alt="Kasper, der har bygget Altid-Svar" width="96" height="96" class="w-24 h-24 rounded-full object-cover shrink-0" loading="lazy"> -->
+          <!-- BILLEDE (valgfrit). Erstat cirklen herunder med fx:
+               <img src="kasper.webp" alt="Kasper, der har bygget Nees Voice" width="96" height="96" class="w-24 h-24 rounded-full object-cover shrink-0" loading="lazy"> -->
           <div class="w-24 h-24 rounded-full bg-ink text-white grid place-items-center text-3xl font-extrabold shrink-0" aria-hidden="true">K</div>
           <div>
             <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">Hvem står <span class="accent">bag?</span></h2>
             <p class="mt-4 text-[17px] md:text-lg leading-relaxed">
-              Jeg hedder Kasper og bor i Herning. Jeg har bygget Altid-Svar, fordi jeg så, hvor mange opkald håndværkere misser, mens de arbejder. Du får mit nummer, og du ringer til mig, hvis der er noget.
+              Jeg hedder Kasper og bor i Herning. Jeg har bygget Nees Voice, fordi jeg så, hvor mange opkald håndværkere misser, mens de arbejder. Du får mit nummer, og du ringer til mig, hvis der er noget.
             </p>
-            <p class="mt-4 font-semibold text-ink">Kasper [EFTERNAVN], Nees Voice</p>
-            <p class="mt-1"><a href="tel:[TELEFON-TEL]" class="underline underline-offset-4 decoration-ink/30 hover:decoration-ink text-ink rounded-sm">[TELEFON]</a></p>
+            <p class="mt-4 font-semibold text-ink">Kasper Nees Hansen</p>
+            <p class="mt-1"><a href="tel:+4530206762" class="underline underline-offset-4 decoration-ink/30 hover:decoration-ink text-ink rounded-sm">30 20 67 62</a></p>
           </div>
         </div>
       </div>
@@ -491,7 +479,7 @@
             <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             Ring til demoen
           </a>
-          <a href="[BOOKING-LINK]" class="inline-flex items-center justify-center rounded-full border border-ink/20 bg-white/70 text-ink font-semibold h-14 px-7 hover:border-ink/50 transition-colors">
+          <a href="tel:+4530206762" class="inline-flex items-center justify-center rounded-full border border-ink/20 bg-white/70 text-ink font-semibold h-14 px-7 hover:border-ink/50 transition-colors">
             Book en snak
           </a>
         </div>
@@ -502,11 +490,10 @@
   <!-- ============ 4.12 FOOTER ============ -->
   <footer class="border-t border-line">
     <div class="mx-auto max-w-6xl px-5 py-10 flex flex-col md:flex-row gap-6 md:items-center md:justify-between text-sm">
-      <p class="text-ink/70"><span class="font-bold text-ink">Altid-Svar</span> · Nees Voice · Herning · CVR [CVR]</p>
+      <p class="text-ink/70"><span class="font-bold text-ink">Nees Voice</span> · Kasper Nees Hansen · Herning</p>
       <ul class="flex flex-col sm:flex-row gap-3 sm:gap-6">
-        <li><a href="tel:[TELEFON-TEL]" class="text-ink/70 hover:text-ink underline-offset-4 hover:underline">[TELEFON]</a></li>
-        <li><a href="mailto:[EMAIL]" class="text-ink/70 hover:text-ink underline-offset-4 hover:underline">[EMAIL]</a></li>
-        <li><a href="[PRIVATLIVSPOLITIK-LINK]" class="text-ink/70 hover:text-ink underline-offset-4 hover:underline">Privatlivspolitik</a></li>
+        <li><a href="tel:+4530206762" class="text-ink/70 hover:text-ink underline-offset-4 hover:underline">30 20 67 62</a></li>
+        <li><a href="mailto:kasper.nees.hansen@gmail.com" class="text-ink/70 hover:text-ink underline-offset-4 hover:underline">kasper.nees.hansen@gmail.com</a></li>
       </ul>
     </div>
   </footer>
